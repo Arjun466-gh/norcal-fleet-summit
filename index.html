@@ -127,15 +127,24 @@ html{background:#0d2237}body{background:#fff}
 @media (max-width:900px){.nfs-facts,.nfs-facts.has-cost{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:var(--s6)}}
 @media (max-width:440px){.nfs-facts,.nfs-facts.has-cost{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- Sponsored by ---------- */
-.nfs-sponsors{padding-block:var(--s6);border-bottom:1px solid var(--navy-15)}
-.nfs-sponsors-in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--s5) clamp(32px,6vw,72px)}
-.nfs-sponsors-label{font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}
-.nfs-sponsors a,.nfs-sponsors .nfs-slogo{display:block;transition:opacity .15s,transform .2s var(--ease-out)}
-.nfs-sponsors a:hover{transform:translateY(-2px)}
-.nfs-sponsors img{height:40px;width:auto;object-fit:contain}
-.nfs-sponsors .nfs-tall img{height:46px}
-.nfs-sponsors .nfs-geotab img{height:72px;margin-block:-14px}
+/* ---------- Brought to you by ---------- */
+.nfs-hosts{padding-block:var(--s5);border-bottom:1px solid var(--navy-15)}
+.nfs-hosts-in{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--s4) clamp(32px,6vw,72px)}
+.nfs-hosts-label{font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}
+.nfs-hosts a{display:block;transition:transform .2s var(--ease-out)}
+.nfs-hosts a:hover{transform:translateY(-2px)}
+.nfs-hosts img{display:block;width:auto;object-fit:contain}
+.nfs-host-nccc img{height:144px;margin:-22px -20px}
+.nfs-host-fa img{height:72px}
+@media (max-width:640px){.nfs-hosts-label{flex-basis:100%;text-align:center}.nfs-host-nccc img{height:116px;margin:-16px}.nfs-host-fa img{height:56px}}
+
+/* ---------- Sponsored by (above the partners, rows of four, centred) ---------- */
+.nfs-sponsored{margin-bottom:var(--s8,72px);text-align:center}
+.nfs-sponsored .nfs-slogos{display:flex;flex-wrap:wrap;justify-content:center;margin-top:var(--s4)}
+.nfs-sponsored .nfs-slogos li{flex:0 0 calc((100% - 3*var(--s4))/4)}
+.nfs-sponsored .nfs-slogos img{height:48px}
+.nfs-sponsored .nfs-geotab img{height:84px;margin-block:-12px}
+@media (max-width:860px){.nfs-sponsored .nfs-slogos li{flex-basis:calc((100% - var(--s4))/2)}}
 
 /* ---------- About ---------- */
 .nfs-about{background:var(--lb-15)}
@@ -490,12 +499,12 @@ html{background:#0d2237}body{background:#fff}
   </div>
 </section>
 
-<!-- ================= SPONSORED BY  (EDIT: SPONSORS) ================= -->
-<section class="nfs-sponsors" aria-label="Sponsors">
-  <div class="nfs-wrap nfs-sponsors-in">
-    <span class="nfs-sponsors-label">Sponsored by</span>
-    <a class="nfs-geotab" href="https://www.geotab.com/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/11/nccc-summit-sponsor-geotab.jpg" alt="Geotab" height="40"></a>
-    <a class="nfs-slogo" href="https://www.advantageone.tech/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/11/nccc-summit-sponsor-advantage-one.png" alt="Advantage One" height="40"></a>
+<!-- ================= BROUGHT TO YOU BY ================= -->
+<section class="nfs-hosts" aria-label="Brought to you by">
+  <div class="nfs-wrap nfs-hosts-in">
+    <span class="nfs-hosts-label">Brought to you by</span>
+    <a class="nfs-host-nccc" href="https://norcalcleancities.org/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/07/NCCC-logo_transparent.png" alt="NorCal Clean Cities and Communities"></a>
+    <a class="nfs-host-fa" href="https://fleetacademy.org/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/02/Fleet-Academy-Logo.png" alt="Fleet Academy"></a>
   </div>
 </section>
 
@@ -676,6 +685,14 @@ html{background:#0d2237}body{background:#fff}
 <!-- ================= PARTNERS  (EDIT: PARTNERS) ================= -->
 <section class="nfs-section" aria-labelledby="nfs-partners-h">
   <div class="nfs-wrap">
+    <!-- EDIT: SPONSORS  one <li> per sponsor; rows fill and centre themselves -->
+    <div class="nfs-sponsored">
+      <h2 class="nfs-eyebrow">Sponsored by</h2>
+      <ul class="nfs-plogos nfs-slogos">
+        <li><a class="nfs-geotab" href="https://www.geotab.com/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/11/nccc-summit-sponsor-geotab.jpg" alt="Geotab" loading="lazy"></a></li>
+        <li><a href="https://www.advantageone.tech/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/11/nccc-summit-sponsor-advantage-one.png" alt="Advantage One" loading="lazy"></a></li>
+      </ul>
+    </div>
     <div class="nfs-center">
       <span class="nfs-eyebrow">In partnership with</span>
       <h2 class="nfs-h2" id="nfs-partners-h">Partnering coalitions and organizations</h2>
