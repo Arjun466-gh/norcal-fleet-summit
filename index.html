@@ -610,7 +610,7 @@ html{background:#0d2237}body{background:#fff}
           </ol>
           <div class="nfs-agenda-extra">
           <span>Speakers announced soon.</span>
-          <a href="mailto:claurentine@norcalcleancities.org?subject=NorCal%20Fleet%20Summit%3A%20topic%20idea">Suggest a topic</a>
+          <a href="#topics" data-open-topics>Suggest a topic</a>
         </div>
         </div>
       </div>
@@ -660,6 +660,15 @@ html{background:#0d2237}body{background:#fff}
     <p>Tell us a little about your organization and we'll reach out with sponsorship options.</p>
     <iframe class="nfs-msform nfs-msform-spo" data-src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=gNXb7x1_oEOPnc2j8Np0GsajpoDJJGFNni8ep2lWUBVUM0EzOFhIVzlCWlhWUEs2RDJKMTNLVFVVRi4u&amp;embed=true" title="NorCal Fleet Summit sponsor interest form" allowfullscreen></iframe>
     <p class="nfs-fallback">Form not loading? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=gNXb7x1_oEOPnc2j8Np0GsajpoDJJGFNni8ep2lWUBVUM0EzOFhIVzlCWlhWUEs2RDJKMTNLVFVVRi4u" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+  </div>
+</dialog>
+
+<dialog class="nfs-dialog" id="topics" aria-labelledby="nfs-top-h">
+  <div class="nfs-dialog-in">
+    <button class="nfs-x" type="button" data-close aria-label="Close the form">&times;</button>
+    <h3 id="nfs-top-h">Call for presentations and topics</h3>
+    <iframe class="nfs-msform nfs-msform-spo" data-src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=gNXb7x1_oEOPnc2j8Np0GsajpoDJJGFNni8ep2lWUBVUOEVJR0sxUlJDOEYzQ04wWUs2SEFJOEYyTi4u&amp;embed=true" title="NorCal Fleet Summit call for presentations and topics form" allowfullscreen></iframe>
+    <p class="nfs-fallback">Form not loading? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=gNXb7x1_oEOPnc2j8Np0GsajpoDJJGFNni8ep2lWUBVUOEVJR0sxUlJDOEYzQ04wWUs2SEFJOEYyTi4u" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
   </div>
 </dialog>
 
@@ -714,6 +723,7 @@ html{background:#0d2237}body{background:#fff}
       <li><a href="https://memafleet.org/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/03/Logo-MEMA.jpg" alt="MEMA" loading="lazy"></a></li>
       <li><a href="https://www.nafa.org/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/03/Nafa-Logo.jpg" alt="NAFA Fleet Management Association" loading="lazy"></a></li>
       <li><a href="https://modernpublicfleet.com/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/12/nccc-summit-partner-modern-public-fleet.png" alt="Modern Public Fleet" loading="lazy"></a></li>
+      <li><a href="https://calepic.com/" target="_blank" rel="noopener"><img src="https://norcalcleancities.org/wp-content/uploads/2026/07/cal-epic-logo.png" alt="Cal EPIC" loading="lazy"></a></li>
     </ul>
   </div>
 </section>
@@ -824,17 +834,20 @@ html{background:#0d2237}body{background:#fff}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('is-open')){setMenu(false);btn.focus()}});
   window.addEventListener('resize',function(){if(window.innerWidth>900&&menu.classList.contains('is-open'))setMenu(false)});
 
-  // Sponsor form dialog (the form loads only when opened)
-  var dlg=document.getElementById('sponsor-form'), sfFrame=dlg.querySelector('iframe');
-  var openDlg=function(e){
-    if(e) e.preventDefault();
-    if(!sfFrame.src) sfFrame.src=sfFrame.getAttribute('data-src');
-    if(typeof dlg.showModal==='function') dlg.showModal(); else window.open(sfFrame.getAttribute('data-src').replace('&embed=true',''),'_blank');
-  };
-  root.querySelectorAll('[data-open-sponsor]').forEach(function(b){b.addEventListener('click',openDlg)});
-  dlg.querySelector('[data-close]').addEventListener('click',function(){dlg.close()});
-  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
-  if(location.hash==='#sponsor-form') openDlg();
+  // Form dialogs (each form loads only when opened). Direct links: #sponsor-form and #topics
+  [['sponsor-form','[data-open-sponsor]'],['topics','[data-open-topics]']].forEach(function(d){
+    var dlg=document.getElementById(d[0]), frame=dlg.querySelector('iframe');
+    var openDlg=function(e){
+      if(e) e.preventDefault();
+      if(!frame.src) frame.src=frame.getAttribute('data-src');
+      if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()} else window.open(frame.getAttribute('data-src').replace('&embed=true',''),'_blank');
+    };
+    root.querySelectorAll(d[1]).forEach(function(b){b.addEventListener('click',openDlg)});
+    dlg.querySelector('[data-close]').addEventListener('click',function(){dlg.close()});
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+    var fromHash=function(){if(location.hash==='#'+d[0])openDlg()};
+    window.addEventListener('hashchange',fromHash); fromHash();
+  });
 
   // Calendar menu closes on outside click or Escape
   var cal=root.querySelector('.nfs-cal');
